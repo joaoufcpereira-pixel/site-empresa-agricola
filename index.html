@@ -184,6 +184,28 @@ nav a:hover {
     border-radius: 12px;
     box-shadow: 0 3px 12px #00000012;
 }
+        .pesquisa {
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+.pesquisa input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #dce5dc;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+.pesquisa input:focus {
+    border-color: #23613a;
+}
+
+#mensagem-pesquisa {
+    margin-top: 15px;
+    color: #666;
+}
     </style>
 </head>
 
@@ -242,6 +264,16 @@ nav a:hover {
         </div>
     </section>
 <section id="produtos">
+    <div class="pesquisa">
+    <input
+        type="text"
+        id="pesquisar"
+        placeholder="Digite o nome de uma peça..."
+        onkeyup="pesquisarProdutos()"
+    >
+</div>
+
+<p id="mensagem-pesquisa"></p>
     <h2>Nossos Produtos</h2>
 
     <p>Qualidade e confiança em peças agrícolas.</p>
@@ -336,5 +368,44 @@ nav a:hover {
     target="_blank">
     WhatsApp
 </a>
+    <script>
+function pesquisarProdutos() {
+
+    let campo = document.getElementById("pesquisar");
+
+    let pesquisa = campo.value.toLowerCase();
+
+    let produtos = document.querySelectorAll("#produtos .card");
+
+    let encontrados = 0;
+
+    produtos.forEach(function(produto) {
+
+        let nome = produto.querySelector("h3").textContent.toLowerCase();
+
+        if (nome.includes(pesquisa)) {
+
+            produto.style.display = "block";
+
+            encontrados++;
+
+        } else {
+
+            produto.style.display = "none";
+
+        }
+
+    });
+
+    let mensagem = document.getElementById("mensagem-pesquisa");
+
+    if (encontrados === 0) {
+        mensagem.textContent = "Nenhum produto encontrado.";
+    } else {
+        mensagem.textContent = encontrados + " produto(s) encontrado(s).";
+    }
+
+}
+</script>
 </body>
 </html>
