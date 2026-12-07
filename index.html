@@ -17,24 +17,34 @@
             color: #222;
         }
 
-        header {
-            background: #153d28;
-            color: white;
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+     header {
+    background: #153d28;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 3px 12px #00000020;
+}
 
         header h1 {
             font-size: 25px;
         }
 
         nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a6d66d;
+}
 
        .inicio {
     background:
@@ -86,13 +96,21 @@
         }
 
         .card {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            width: 260px;
-            box-shadow: 0 3px 12px #00000012;
-        }
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 260px;
+    box-shadow: 0 3px 12px #00000012;
+    transition: 0.3s;
+}
 
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px #00000020;
+}
+        html {
+    scroll-behavior: smooth;
+}
         .card h3 {
             color: #23613a;
             margin-bottom: 15px;
